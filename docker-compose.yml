@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgres:16
+    container_name: proyecto_db
+    env_file: .env
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  jupyter:
+    build: ./docker/jupyter
+    container_name: proyecto_jupyter
+    env_file: .env
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+    ports:
+      - "8888:8888"
+      - "4040:4040"   # interfaz de Spark
+    volumes:
+      - ./:/home/jovyan/work
+    depends_on:
+      db:
+        condition: service_healthy
+    command: start-notebook.py --NotebookApp.token='' --NotebookApp.password=''
+
+  app:
+    build: ./app
+    container_name: proyecto_app
+    env_file: .env
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - FLASK_DEBUG=1
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./app:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
