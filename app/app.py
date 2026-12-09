@@ -16,7 +16,7 @@ def index():
     with engine.connect() as conn:
         tablas = conn.execute(text(
             "SELECT table_name FROM information_schema.tables "
-            "WHERE table_schema = 'gold' ORDER BY table_name"
+            "WHERE table_schema = 'public' ORDER BY table_name"
         )).scalars().all()
     return render_template("index.html", tablas=tablas)
 

@@ -7,6 +7,6 @@ sqlalchemy
 pandera
 pyyaml
 scikit-learn
+flask
 xgboost
-streamlit
 jupyter
