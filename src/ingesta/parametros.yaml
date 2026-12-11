@@ -1,14 +1,6 @@
-# Parámetros del generador sintético de clientes.
-# Valores APROXIMADOS: sustituidlos por los de la ECV del INE (data/ine_*.csv)
-# y anotad en el informe de qué tabla sale cada uno.
-
 semilla: 42
 n_clientes: 5000
-
-# Renta neta media anual por hogar en España (ECV, INE). Revisar con el último año publicado.
-renta_media_hogar_anual_eur: 35000
-
-# Reparto de la población por CCAA (padrón INE, %). Se normaliza en el código.
+renta_media_hogar_anual_eur: 38994
 peso_ccaa:
   andalucia: 18.0
   aragon: 2.8
@@ -29,46 +21,46 @@ peso_ccaa:
   la_rioja: 0.7
   ceuta: 0.2
   melilla: 0.2
-
-# Renta media de la CCAA respecto a la media nacional (1.0 = media). ECV por CCAA.
 factor_renta_ccaa:
-  andalucia: 0.83
-  aragon: 1.03
-  asturias: 0.97
-  baleares: 1.05
-  canarias: 0.84
-  cantabria: 0.98
-  castilla_y_leon: 0.93
-  castilla_la_mancha: 0.85
-  cataluna: 1.13
-  c_valenciana: 0.90
-  extremadura: 0.80
-  galicia: 0.94
-  madrid: 1.20
-  murcia: 0.86
-  navarra: 1.22
-  pais_vasco: 1.25
-  la_rioja: 1.00
-  ceuta: 0.95
-  melilla: 0.95
-
-# Reparto de hogares por número de miembros (ECV / Encuesta Continua de Hogares, %).
-peso_tamano_hogar: {1: 27, 2: 30, 3: 20, 4: 16, 5: 5, 6: 2}
-
-# Renta del hogar según su tamaño, respecto a la media.
-factor_renta_tamano: {1: 0.55, 2: 1.0, 3: 1.2, 4: 1.3, 5: 1.3, 6: 1.3}
-
-# Renta según la situación laboral de la persona de referencia, respecto a la media.
+  andalucia: 0.848
+  aragon: 1.024
+  asturias: 0.946
+  baleares: 1.14
+  canarias: 0.949
+  cantabria: 0.975
+  castilla_y_leon: 0.898
+  castilla_la_mancha: 0.859
+  cataluna: 1.126
+  c_valenciana: 0.889
+  extremadura: 0.783
+  galicia: 0.947
+  madrid: 1.215
+  murcia: 0.876
+  navarra: 1.183
+  pais_vasco: 1.193
+  la_rioja: 0.944
+  ceuta: 1.091
+  melilla: 1.044
+peso_tamano_hogar:
+  1: 27
+  2: 30
+  3: 20
+  4: 16
+  5: 5
+  6: 2
+factor_renta_tamano:
+  1: 0.547
+  2: 0.976
+  3: 1.221
+  4: 1.378
+  5: 1.426
+  6: 1.426
 factor_renta_laboral:
-  empleado: 1.10
+  empleado: 1.1
   autonomo: 1.05
   desempleado: 0.55
-  jubilado: 0.80
-  estudiante: 0.60
-
-# Dispersión de la renta (desviación del log). Más alto = más desigualdad.
+  jubilado: 0.8
+  estudiante: 0.6
 sigma_log_renta: 0.55
-
-# Probabilidad de tener deudas y patrimonio vacío (EFF del Banco de España).
-prob_tener_deuda: 0.50
+prob_tener_deuda: 0.5
 prob_patrimonio_nulo: 0.03

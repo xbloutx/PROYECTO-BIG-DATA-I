@@ -44,10 +44,11 @@ def normalizar(texto: str) -> str:
 
 
 def renta_hogar(df: pd.DataFrame) -> pd.DataFrame:
-    """Se queda con la renta media por hogar (sin alquiler imputado) del último año."""
+    """Se queda con la renta neta media por hogar (sin alquiler imputado) del último año con datos."""
     df = df.copy()
     df["n"] = df["serie"].map(normalizar)
-    df = df[df["n"].str.contains("renta media por hogar") & ~df["n"].str.contains("alquiler imputado")]
+    df = df[df["n"].str.contains("media por hogar") & ~df["n"].str.contains("alquiler imputado")]
+    df = df.dropna(subset=["valor"])
     df = df[df["anyo"] == df["anyo"].max()]
     return df
 
