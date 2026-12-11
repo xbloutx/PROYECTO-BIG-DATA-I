@@ -45,6 +45,21 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  
+  ingesta:
+    build: ./docker/jupyter
+    env_file: .env
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+    volumes:
+      - ./:/home/jovyan/work
+    working_dir: /home/jovyan/work
+    command: python src/ingesta/generar_clientes.py --db
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["ingesta"]
 
 volumes:
   pgdata:
