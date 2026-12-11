@@ -4,7 +4,6 @@ pyarrow
 pyspark
 psycopg2-binary
 sqlalchemy
-pandera
 pyyaml
 scikit-learn
 flask

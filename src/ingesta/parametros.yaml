@@ -1,0 +1,66 @@
+semilla: 42
+n_clientes: 5000
+renta_media_hogar_anual_eur: 38994
+peso_ccaa:
+  andalucia: 18.0
+  aragon: 2.8
+  asturias: 2.1
+  baleares: 2.6
+  canarias: 4.6
+  cantabria: 1.2
+  castilla_y_leon: 4.9
+  castilla_la_mancha: 4.3
+  cataluna: 16.4
+  c_valenciana: 11.0
+  extremadura: 2.2
+  galicia: 5.6
+  madrid: 14.4
+  murcia: 3.2
+  navarra: 1.4
+  pais_vasco: 4.6
+  la_rioja: 0.7
+  ceuta: 0.2
+  melilla: 0.2
+factor_renta_ccaa:
+  andalucia: 0.848
+  aragon: 1.024
+  asturias: 0.946
+  baleares: 1.14
+  canarias: 0.949
+  cantabria: 0.975
+  castilla_y_leon: 0.898
+  castilla_la_mancha: 0.859
+  cataluna: 1.126
+  c_valenciana: 0.889
+  extremadura: 0.783
+  galicia: 0.947
+  madrid: 1.215
+  murcia: 0.876
+  navarra: 1.183
+  pais_vasco: 1.193
+  la_rioja: 0.944
+  ceuta: 1.091
+  melilla: 1.044
+peso_tamano_hogar:
+  1: 27
+  2: 30
+  3: 20
+  4: 16
+  5: 5
+  6: 2
+factor_renta_tamano:
+  1: 0.547
+  2: 0.976
+  3: 1.221
+  4: 1.378
+  5: 1.426
+  6: 1.426
+factor_renta_laboral:
+  empleado: 1.1
+  autonomo: 1.05
+  desempleado: 0.55
+  jubilado: 0.8
+  estudiante: 0.6
+sigma_log_renta: 0.55
+prob_tener_deuda: 0.5
+prob_patrimonio_nulo: 0.03
