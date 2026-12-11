@@ -61,6 +61,11 @@ def factores_ccaa(df: pd.DataFrame) -> tuple[float, dict]:
             if nombre in fila["n"]:
                 valores[clave] = float(fila["valor"])
                 break
+    if "total" not in valores:
+        raise ValueError(
+            "La tabla del INE no trae la fila 'Total Nacional': sin ella no se puede "
+            "calcular el factor de renta por CCAA"
+        )
     total = valores.pop("total")
     return total, {k: round(v / total, 3) for k, v in sorted(valores.items())}
 
@@ -72,6 +77,11 @@ def factores_tamano(df: pd.DataFrame, total: float) -> dict:
         m = re.search(r"(\d)\s*(?:o mas\s*)?(?:persona|miembro)", fila["n"])
         if m:
             fact[int(m.group(1))] = round(float(fila["valor"]) / total, 3)
+    if not fact:
+        raise ValueError(
+            "La tabla del INE no trae ninguna serie por tamaño del hogar: sin ellas no se "
+            "puede calcular el factor de renta por tamaño"
+        )
     # Los hogares de 6 usan el valor del mayor tamaño disponible ("5 o más")
     for t in range(1, 7):
         fact.setdefault(t, fact[max(fact)])
