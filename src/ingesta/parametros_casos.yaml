@@ -1,0 +1,327 @@
+# Parámetros para generar casos judiciales sintéticos, calibrados con la
+# estadística judicial del CGPJ. Equivalente a parametros.yaml, que se calibra
+# con el INE.
+#
+# Cada parámetro lleva encima la URL de la tabla o del documento del que sale y
+# el año de los datos. Los porcentajes suman 100 dentro de su bloque y las
+# probabilidades están en [0, 1].
+#
+# Los valores descargables se recalculan con:
+#     python src/ingesta/descargar_cgpj.py
+#     python src/ingesta/calcular_parametros_casos.py
+#
+# Las duraciones medias no son descargables y se copian a mano del informe
+# anual. Las limitaciones de cada parámetro están en docs/fuentes_cgpj.md.
+
+anyo_referencia: 2025
+
+# Reparto de asuntos ingresados entre jurisdicciones, en porcentaje.
+# Cada jurisdicción se mide en su órgano de primera instancia:
+#   civil        Juzgados de Primera Instancia e Instrucción, jurisdicción civil
+#                https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/10.-Juzgados%20de%20Primera%20Instancia%20e%20Instrucci%C3%B3n/OUJII008.px (2025)
+#   penal        Juzgados de lo Penal
+#                https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/07.-Juzgados%20de%20lo%20Penal/OUJP001.px (2025)
+#   social       Juzgados de lo Social
+#                https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/08.-Juzgados%20de%20lo%20Social/OUJSO001.px (2025)
+#   contencioso  Juzgados de lo Contencioso-Administrativo
+#                https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/05.-Juzgados%20de%20lo%20Contencioso-Administrativo/OUJCA001.px (2025)
+# El peso civil está dominado por los monitorios, que son reclamaciones de deuda
+# en masa. Ver peso_tipo_procedimiento antes de usarlo como volumen de litigios.
+peso_jurisdiccion:
+  civil: 75.09
+  penal: 7.02
+  social: 14.38
+  contencioso: 3.51
+
+# Reparto por comunidad autónoma de los asuntos ingresados de cada jurisdicción,
+# en porcentaje. Mismas tablas que peso_jurisdiccion (2025). La comunidad sale
+# del código de órgano judicial: sus dos primeros dígitos son el Tribunal
+# Superior de Justicia. Ceuta y Melilla se separan por el nombre del partido
+# judicial, porque pertenecen al TSJ de Andalucía.
+peso_ccaa:
+  civil:
+    andalucia: 17.08
+    aragon: 2.13
+    asturias: 2.11
+    baleares: 2.90
+    canarias: 6.60
+    cantabria: 1.00
+    castilla_y_leon: 4.22
+    castilla_la_mancha: 4.07
+    cataluna: 16.39
+    c_valenciana: 10.88
+    extremadura: 1.81
+    galicia: 4.97
+    madrid: 18.04
+    murcia: 3.15
+    navarra: 0.90
+    pais_vasco: 2.86
+    la_rioja: 0.52
+    ceuta: 0.18
+    melilla: 0.18
+  penal:
+    andalucia: 19.56
+    aragon: 2.38
+    asturias: 2.44
+    baleares: 2.67
+    canarias: 3.22
+    cantabria: 1.12
+    castilla_y_leon: 3.84
+    castilla_la_mancha: 3.67
+    cataluna: 23.43
+    c_valenciana: 10.66
+    extremadura: 1.50
+    galicia: 4.34
+    madrid: 11.51
+    murcia: 3.08
+    navarra: 1.20
+    pais_vasco: 4.20
+    la_rioja: 0.66
+    ceuta: 0.32
+    melilla: 0.20
+  social:
+    andalucia: 17.08
+    aragon: 2.07
+    asturias: 2.66
+    baleares: 1.97
+    canarias: 6.63
+    cantabria: 1.32
+    castilla_y_leon: 4.59
+    castilla_la_mancha: 3.18
+    cataluna: 15.39
+    c_valenciana: 10.40
+    extremadura: 1.52
+    galicia: 6.30
+    madrid: 16.68
+    murcia: 2.94
+    navarra: 1.06
+    pais_vasco: 4.97
+    la_rioja: 0.61
+    ceuta: 0.14
+    melilla: 0.46
+  contencioso:
+    andalucia: 20.26
+    aragon: 2.07
+    asturias: 1.93
+    baleares: 2.17
+    canarias: 8.24
+    cantabria: 1.11
+    castilla_y_leon: 4.52
+    castilla_la_mancha: 3.85
+    cataluna: 11.27
+    c_valenciana: 9.71
+    extremadura: 1.26
+    galicia: 5.35
+    madrid: 17.15
+    murcia: 3.97
+    navarra: 0.97
+    pais_vasco: 4.13
+    la_rioja: 0.61
+    ceuta: 1.15
+    melilla: 0.28
+
+# Reparto por tipo de procedimiento dentro de cada jurisdicción, en porcentaje.
+# Mismas tablas que peso_jurisdiccion (2025). En civil, familia_e_infancia es el
+# agregado de los procesos de familia, que la estadística cuenta aparte de los
+# procesos contenciosos de la LEC.
+peso_tipo_procedimiento:
+  civil:
+    ordinarios: 6.24
+    verbales_arrendaticios: 2.04
+    verbales_ocupacion_ilegal: 0.08
+    verbales_posesorios: 0.67
+    verbales_trafico_aereo: 1.94
+    verbales_art_250_1_14_lec: 9.18
+    demas_verbales: 32.18
+    cambiarios: 0.12
+    monitorios: 40.41
+    monitorios_europeos: 0.06
+    procesos_escasa_cuantia: 0.03
+    division_patrimonios: 0.18
+    quiebras_y_concursos: 0.00
+    suspension_de_pagos: 0.00
+    otros_contenciosos: 0.00
+    familia_e_infancia: 6.87
+  penal:
+    procedimientos_abreviados: 82.61
+    diligencias_urgentes: 17.39
+  social:
+    despidos: 36.33
+    cantidades: 28.97
+    seguridad_social: 24.66
+    otra_indole: 3.47
+    movilidad_y_modificaciones: 2.32
+    derechos_fundamentales: 1.62
+    impugnacion_actos_administrativos: 1.39
+    accidentes_de_trabajo: 0.57
+    conflictos_colectivos: 0.57
+    materia_electoral: 0.11
+  contencioso:
+    extranjeria: 24.06
+    funcion_publica: 20.61
+    actividad_sancionadora: 14.69
+    responsabilidad_patrimonial: 10.77
+    otras_materias: 6.78
+    urbanismo: 6.10
+    administracion_tributaria: 5.56
+    contratos_administrativos: 4.31
+    administracion_laboral: 3.91
+    entradas_en_domicilio: 1.76
+    expropiacion_forzosa: 0.21
+    dominio_publico: 0.19
+    medio_ambiente: 0.17
+    derechos_fundamentales: 0.86
+    electoral: 0.00
+    disciplina_deportiva: 0.00
+
+# Probabilidad de que una sentencia de primera instancia dé la razón a quien
+# demanda. Es el mejor indicador de "ganar" que publica el CGPJ: la proporción
+# de sentencias estimatorias sobre estimatorias más desestimatorias. En penal se
+# usa condenatorias sobre condenatorias más absolutorias, así que su lectura se
+# invierte según el rol: favorece a la acusación y perjudica a la defensa.
+#   civil y civil_familia
+#     https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/10.-Juzgados%20de%20Primera%20Instancia%20e%20Instrucci%C3%B3n/OUJII025.px (2025)
+#   penal
+#     https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/07.-Juzgados%20de%20lo%20Penal/OUJP002.px (2025)
+#   social
+#     https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/08.-Juzgados%20de%20lo%20Social/OUJSO050.px (2025)
+#   contencioso
+#     https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/05.-Juzgados%20de%20lo%20Contencioso-Administrativo/OUJCA010.px (2025)
+prob_sentencia_favorable:
+  civil: 0.803
+  civil_familia: 0.954
+  penal: 0.821
+  social: 0.627
+  contencioso: 0.461
+
+# Proporción de sentencias penales dictadas previa conformidad del acusado sobre
+# el total de sentencias. Es el equivalente penal de un acuerdo.
+# https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/07.-Juzgados%20de%20lo%20Penal/OUJP002.px (2025)
+prob_conformidad_penal: 0.556
+
+# Forma en que terminan los asuntos resueltos en fase declarativa en los
+# Juzgados de lo Social, en porcentaje. Es la única jurisdicción con tasa de
+# conciliación publicada.
+# https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/08.-Juzgados%20de%20lo%20Social/OUJSO022.px (2025)
+terminacion_social:
+  sentencia: 40.95
+  conciliacion: 25.13
+  desistimiento: 24.96
+  otras_causas: 8.97
+
+# Proporción de mediaciones que acaban con acuerdo sobre las mediaciones
+# finalizadas. Solo describe los asuntos derivados a mediación, que son una
+# fracción muy pequeña del total, así que no es una tasa general de acuerdo.
+#   civil, civil_familia y penal
+#     https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/10.-Juzgados%20de%20Primera%20Instancia%20e%20Instrucci%C3%B3n/OUJII099.px (2025)
+#   social
+#     https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/08.-Juzgados%20de%20lo%20Social/OUJSO073.px (2025)
+tasa_avenencia_mediacion:
+  civil: 0.117
+  civil_familia: 0.181
+  penal: 0.536
+  social: 0.336
+
+# Recursos presentados contra sentencias de primera instancia, divididos por las
+# sentencias dictadas ese año. En penal y social la estadística publica los
+# recursos interpuestos; en civil y contencioso-administrativo solo los elevados
+# al tribunal superior, que es una cota inferior.
+#   civil
+#     https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/10.-Juzgados%20de%20Primera%20Instancia%20e%20Instrucci%C3%B3n/OUJII092.px (2025)
+#   penal
+#     https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/07.-Juzgados%20de%20lo%20Penal/OUJP091.px (2025)
+#   social
+#     https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/08.-Juzgados%20de%20lo%20Social/OUJSO090.px (2025)
+#   contencioso
+#     https://www6.poderjudicial.es/PxWeb-2025-v1/pxweb/es/05.-Juzgados%20de%20lo%20Contencioso-Administrativo/OUJCA090.px (2025)
+tasa_recurso:
+  civil: 0.100
+  penal: 0.177
+  social: 0.383
+  contencioso: 0.275
+
+# Proporción de recursos devueltos que revocan o anulan la resolución recurrida,
+# sobre los que la revocan, la anulan o la confirman totalmente. Mismas tablas
+# que tasa_recurso (2025).
+tasa_revocacion_recurso:
+  civil: 0.387
+  penal: 0.199
+  social: 0.227
+  contencioso: 0.254
+
+# Duración media estimada en meses, por jurisdicción e instancia. El CGPJ no la
+# publica en sus series descargables: la estima con un modelo a partir de los
+# asuntos ingresados, resueltos y en trámite, y la publica solo en el informe
+# anual. Valores copiados a mano de "La Justicia dato a dato. Año 2025":
+# https://www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/JusticaDatoaDato/Justicia%20Dato%20a%20Dato%20-%20A%C3%B1o%202025.pdf
+#   civil: página 102 (primera instancia y casación) y 103 (apelación)
+#   penal: página 104 (instrucción, primera instancia y casación) y 105 (apelación)
+#   social: página 107
+#   contencioso: página 106
+duracion_media_meses:
+  civil:
+    primera_instancia: 9.2
+    apelacion: 14.4
+    casacion: 26.6
+  penal:
+    instruccion: 3.8
+    primera_instancia: 11.3
+    apelacion: 2.3
+    casacion: 7.9
+  social:
+    primera_instancia: 12.2
+    suplicacion: 7.5
+    casacion: 13.5
+  contencioso:
+    primera_instancia: 10.1
+    apelacion: 13.5
+    casacion: 8.4
+
+# Duración media estimada en meses de los asuntos de primera instancia por
+# comunidad autónoma. Mismo informe y año que duracion_media_meses: página 102
+# para los asuntos civiles de los Juzgados de Primera Instancia e Instrucción y
+# página 108 para los de los Juzgados de lo Social. El informe agrupa por
+# Tribunal Superior de Justicia, así que Ceuta y Melilla no tienen valor propio
+# y toman el de Andalucía. No hay desglose por comunidad para la primera
+# instancia penal ni para la contencioso-administrativa.
+duracion_media_meses_ccaa:
+  civil:
+    andalucia: 9.9
+    aragon: 6.5
+    asturias: 4.8
+    baleares: 9.2
+    canarias: 8.6
+    cantabria: 6.5
+    castilla_y_leon: 7.5
+    castilla_la_mancha: 11.5
+    cataluna: 8.7
+    c_valenciana: 8.5
+    extremadura: 6.9
+    galicia: 7.8
+    madrid: 10.2
+    murcia: 14.9
+    navarra: 5.3
+    pais_vasco: 9.2
+    la_rioja: 6.8
+    ceuta: 9.9
+    melilla: 9.9
+  social:
+    andalucia: 16.8
+    aragon: 9.3
+    asturias: 8.5
+    baleares: 12.3
+    canarias: 8.9
+    cantabria: 12.6
+    castilla_y_leon: 8.6
+    castilla_la_mancha: 10.8
+    cataluna: 11.9
+    c_valenciana: 13.6
+    extremadura: 11.8
+    galicia: 9.7
+    madrid: 11.0
+    murcia: 14.9
+    navarra: 11.0
+    pais_vasco: 10.7
+    la_rioja: 14.0
+    ceuta: 16.8
+    melilla: 16.8
