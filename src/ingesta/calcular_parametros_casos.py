@@ -76,7 +76,9 @@ CLAVES_PROCEDIMIENTO = {
     "Seguridad Social": "seguridad_social",
     "Accid.trabajo,enfermedades profesionales y prevencion riesgos laborales": "accidentes_de_trabajo",
     "Movilidad geografica y modificaciones sustanciales de las condiciones de trabajo": "movilidad_y_modificaciones",
-    "Proc. de impugnacion de actos administrativos en materia laboral y de Seguridad Social": "impugnacion_actos_administrativos",
+    "Proc. de impugnacion de actos administrativos en materia laboral y de Seguridad Social": (
+        "impugnacion_actos_administrativos"
+    ),
     "Derechos fundamentales y libertades publicas": "derechos_fundamentales",
     "Materia Electoral": "materia_electoral",
     "Otra índole": "otra_indole",
