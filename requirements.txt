@@ -5,6 +5,7 @@ pyspark
 psycopg2-binary
 sqlalchemy
 pyyaml
+requests
 scikit-learn
 flask
 xgboost
