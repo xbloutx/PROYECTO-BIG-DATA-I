@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 DB_URL = (
     f"postgresql+psycopg2://{os.environ['POSTGRES_USER']}:{os.environ['POSTGRES_PASSWORD']}"
-    f"@{os.environ['DB_HOST']}:{os.environ['DB_PORT']}/{os.environ['POSTGRES_DB']}"
+    f"@{os.environ.get('DB_HOST', 'db')}:{os.environ.get('DB_PORT', '5432')}/{os.environ['POSTGRES_DB']}"
 )
 engine = create_engine(DB_URL, pool_pre_ping=True)
 

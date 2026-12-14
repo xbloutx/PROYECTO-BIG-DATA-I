@@ -4,7 +4,7 @@ RUN pip install --no-cache-dir \
     psycopg2-binary \
     sqlalchemy \
     pyyaml \
-    xgboost \
+    xgboost-cpu \
     pyarrow
 
 WORKDIR /home/jovyan/work
