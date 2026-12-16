@@ -6,8 +6,7 @@ Utiliza DB_HOST, DB_PORT y variables presentes en PSQL
 Permite el entreno desde docker(psql)
 Permite trabajar local usando parquet
 """
-
-#Solucin a un problema "quoted name" q se encontro a la hora de ejecucuion de los notebooks
+# Solución al problema con los nombres de columnas devueltos por SQLAlchemy.
 
 """Carga de datos para el modelo de solvencia."""
 import os
