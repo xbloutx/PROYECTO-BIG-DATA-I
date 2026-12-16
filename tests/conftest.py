@@ -18,6 +18,8 @@ def parametros() -> dict:
     return {
         "semilla": 7,
         "n_clientes": 50,
+        "fecha_inicio_datos": "2019-01-01",
+        "fecha_referencia": "2026-12-31",
         "renta_media_hogar_anual_eur": 36000,
         "peso_ccaa": {"madrid": 50.0, "galicia": 30.0, "ceuta": 20.0},
         "factor_renta_ccaa": {"madrid": 1.2, "galicia": 0.95, "ceuta": 1.1},
@@ -46,16 +48,18 @@ def parametros_reales() -> dict:
 def clientes_validos() -> pd.DataFrame:
     """Cuatro clientes que cumplen todas las reglas del contrato de datos."""
     return pd.DataFrame({
-        "id_cliente": ["CLI-000001", "CLI-000002", "CLI-000003", "CLI-000004"],
+        "id_cliente": ["CLI-0000001", "CLI-0000002", "CLI-0000003", "CLI-0000004"],
         "edad": [18, 34, 67, 100],
         "ccaa": ["madrid", "galicia", "ceuta", "cataluna"],
-        "tamano_hogar": [1, 2, 4, 10],
+        "tamano_hogar": [1, 2, 4, 6],
         "situacion_laboral": ["estudiante", "empleado", "jubilado", "autonomo"],
+        "antiguedad_laboral_anios": [0, 16, 0, 30],
         "ingresos_mensuales_hogar_eur": [900.0, 2100.5, 1500.0, 4200.0],
         "gastos_fijos_mensuales_eur": [600.0, 1200.0, 800.0, 2500.0],
         "deuda_total_eur": [0.0, 15000.0, 0.0, 90000.0],
         "patrimonio_eur": [1000.0, 50000.0, 120000.0, 300000.0],
-        "fecha_alta": pd.to_datetime(["2024-01-15", "2025-06-30", "2023-11-02", "2026-02-01"]),
+        "en_fichero_morosidad": [False, True, False, False],
+        "fecha_alta": pd.to_datetime(["2019-01-01", "2025-06-30", "2023-11-02", "2026-12-31"]),
     })
 
 

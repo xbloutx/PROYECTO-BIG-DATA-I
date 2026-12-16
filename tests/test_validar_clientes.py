@@ -18,18 +18,18 @@ CASOS_QUE_INCUMPLEN_EL_CONTRATO = [
         id="columnas_en_otro_orden",
     ),
     pytest.param(
-        lambda df: df.assign(id_cliente=["CLI-000001"] * 4),
+        lambda df: df.assign(id_cliente=["CLI-0000001"] * 4),
         "id_cliente tiene nulos o duplicados",
         id="id_cliente_duplicado",
     ),
     pytest.param(
-        lambda df: df.assign(id_cliente=[None, "CLI-000002", "CLI-000003", "CLI-000004"]),
+        lambda df: df.assign(id_cliente=[None, "CLI-0000002", "CLI-0000003", "CLI-0000004"]),
         "id_cliente tiene nulos o duplicados",
         id="id_cliente_nulo",
     ),
     pytest.param(
-        lambda df: df.assign(id_cliente=["1", "2", "3", "4"]),
-        "no sigue el formato CLI-NNNNNN",
+        lambda df: df.assign(id_cliente=["CLI-000001", "CLI-000002", "CLI-000003", "CLI-000004"]),
+        "no sigue el formato CLI-NNNNNNN",
         id="id_cliente_con_otro_formato",
     ),
     pytest.param(
@@ -48,8 +48,8 @@ CASOS_QUE_INCUMPLEN_EL_CONTRATO = [
         id="edad_fuera_de_rango",
     ),
     pytest.param(
-        lambda df: df.assign(tamano_hogar=[1, 2, 4, 11]),
-        "tamano_hogar fuera de 1-10",
+        lambda df: df.assign(tamano_hogar=[1, 2, 4, 7]),
+        "tamano_hogar fuera de 1-6",
         id="tamano_hogar_fuera_de_rango",
     ),
     pytest.param(
@@ -68,9 +68,29 @@ CASOS_QUE_INCUMPLEN_EL_CONTRATO = [
         id="importe_negativo",
     ),
     pytest.param(
-        lambda df: df.assign(fecha_alta=pd.to_datetime(["2099-01-01"] * 4)),
-        "Hay fechas de alta en el futuro",
-        id="fecha_alta_en_el_futuro",
+        lambda df: df.assign(fecha_alta=pd.to_datetime(["2027-01-01"] * 4)),
+        "fecha_alta fuera de la ventana",
+        id="fecha_alta_despues_de_la_referencia",
+    ),
+    pytest.param(
+        lambda df: df.assign(fecha_alta=pd.to_datetime(["2018-12-31"] * 4)),
+        "fecha_alta fuera de la ventana",
+        id="fecha_alta_antes_del_inicio",
+    ),
+    pytest.param(
+        lambda df: df.assign(antiguedad_laboral_anios=[1, 16, 0, 30]),
+        "antiguedad_laboral_anios fuera de",
+        id="antiguedad_mayor_que_edad_menos_18",
+    ),
+    pytest.param(
+        lambda df: df.assign(antiguedad_laboral_anios=[0, -1, 0, 30]),
+        "antiguedad_laboral_anios fuera de",
+        id="antiguedad_negativa",
+    ),
+    pytest.param(
+        lambda df: df.assign(en_fichero_morosidad=[0, 1, 0, 0]),
+        "en_fichero_morosidad no es booleana",
+        id="morosidad_no_booleana",
     ),
 ]
 
