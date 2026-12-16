@@ -84,6 +84,29 @@ def solvencia():
     ), 400 if error else 200
 
 
+@app.route("/casos", methods=["GET", "POST"])
+def casos():
+    with (DEMO_DIR / "prediccion_caso.json").open(encoding="utf-8") as archivo:
+        ejemplo = json.load(archivo)
+
+    id_ejemplo = ejemplo["id_encargo"]
+    datos = request.form if request.method == "POST" else request.args
+    id_encargo = datos.get("id_encargo", id_ejemplo if request.method == "GET" else "").strip().upper()
+    resultado = None
+    error = None
+    if request.method == "POST":
+        if not id_encargo:
+            error = "Introduce el identificador de un encargo."
+        elif id_encargo != id_ejemplo:
+            error = "No hay un caso de ejemplo para ese encargo."
+        else:
+            resultado = ejemplo
+
+    return render_template(
+        "casos.html", id_ejemplo=id_ejemplo, id_encargo=id_encargo, resultado=resultado, error=error,
+    ), 400 if error else 200
+
+
 @app.route("/health")
 def health():
     with engine.connect() as conn:

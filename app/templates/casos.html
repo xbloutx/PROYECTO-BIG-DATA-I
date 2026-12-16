@@ -1,0 +1,32 @@
+{% extends "consulta.html" %}
+{% block titulo %}Consulta de casos{% endblock %}
+{% block contenido %}
+  {% set nombres_factores = {
+    'valoracion_inicial': 'Valoración inicial',
+    'tasa_exito_previa_abogado': 'Tasa de éxito previa del abogado'
+  } %}
+  <h1>Consulta de casos</h1>
+  <p class="aviso">Datos de ejemplo. Prueba con el encargo de litigio {{ id_ejemplo }}.</p>
+  <form method="post" action="{{ url_for('casos') }}">
+    <label for="id_encargo">Identificador del encargo</label>
+    <input id="id_encargo" name="id_encargo" value="{{ id_encargo }}" required>
+    <button type="submit">Consultar estimación</button>
+  </form>
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  {% if resultado %}
+    <section>
+      <h2>Resultado simulado</h2>
+      <dl>
+        <dt>Jurisdicción</dt><dd>{{ resultado.jurisdiccion | capitalize }}</dd>
+        <dt>Probabilidad de ganar si se resuelve sin acuerdo</dt>
+        <dd>{{ '%.0f' | format(resultado.probabilidad_ganar_sin_acuerdo * 100) }} %</dd>
+      </dl>
+      <h3>Factores principales</h3>
+      <ul>
+        {% for factor in resultado.factores_principales %}
+          <li>{{ nombres_factores.get(factor.variable, factor.variable | replace('_', ' ') | capitalize) }} ({{ factor.direccion }} la estimación)</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endblock %}

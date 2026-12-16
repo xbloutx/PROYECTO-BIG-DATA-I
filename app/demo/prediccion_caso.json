@@ -1,0 +1,10 @@
+{
+  "id_encargo": "ENC-00000001",
+  "jurisdiccion": "social",
+  "probabilidad_ganar_sin_acuerdo": 0.64,
+  "factores_principales": [
+    {"variable": "valoracion_inicial", "direccion": "aumenta"},
+    {"variable": "tasa_exito_previa_abogado", "direccion": "reduce"}
+  ],
+  "version_modelo": "demo-casos-v1"
+}

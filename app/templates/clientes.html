@@ -28,6 +28,7 @@
           <p>{{ encargo.fecha_encargo }} · {{ encargo.tipo_servicio | capitalize }} · {{ encargo.numero_cuotas }} cuotas</p>
           {% if encargo.caso %}
             <p>Caso {{ encargo.caso.id_caso }} · {{ encargo.caso.tipo_procedimiento | capitalize }}</p>
+            <p><a href="{{ url_for('casos', id_encargo=encargo.id_encargo) }}">Consultar estimación del caso</a></p>
           {% endif %}
         </article>
       {% else %}
