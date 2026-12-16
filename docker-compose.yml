@@ -52,7 +52,10 @@ services:
     volumes:
       - ./:/home/jovyan/work
     working_dir: /home/jovyan/work
-    command: python src/ingesta/generar_clientes.py --db
+    command: >
+      sh -c "python -m src.ingesta.generar_clientes --db &&
+            python -m src.ingesta.generar_abogados --db &&
+            python -m src.ingesta.generar_encargos --db"
     depends_on:
       db:
         condition: service_healthy
