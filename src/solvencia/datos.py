@@ -1,14 +1,10 @@
-"""
-Resumen Rapido
+"""Carga de datos para el modelo de solvencia.
 
-No fija db, localhost ni un puerto como tal.
-Utiliza DB_HOST, DB_PORT y variables presentes en PSQL
-Permite el entreno desde docker(psql)
-Permite trabajar local usando parquet
+El módulo intenta cargar clientes y encargos desde PostgreSQL.
+Si la conexión no está disponible, utiliza los parquet de data/raw.
+También normaliza los nombres de las columnas devueltos por SQLAlchemy.
 """
-# Solución al problema con los nombres de columnas devueltos por SQLAlchemy.
 
-"""Carga de datos para el modelo de solvencia."""
 import os
 from pathlib import Path
 
