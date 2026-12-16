@@ -43,6 +43,8 @@ services:
       db:
         condition: service_healthy
 
+  # Este servicio solo se ejecuta cuando activamos el perfil "ingesta".
+  # Genera clientes, abogados y encargos en orden porque dependen entre sí.
   ingesta:
     build: ./docker/jupyter
     env_file: .env
@@ -52,7 +54,10 @@ services:
     volumes:
       - ./:/home/jovyan/work
     working_dir: /home/jovyan/work
-    command: python src/ingesta/generar_clientes.py --db
+    command: >
+      sh -c "python -m src.ingesta.generar_clientes --db &&
+            python -m src.ingesta.generar_abogados --db &&
+            python -m src.ingesta.generar_encargos --db"
     depends_on:
       db:
         condition: service_healthy

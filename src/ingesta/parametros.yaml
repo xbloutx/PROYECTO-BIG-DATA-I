@@ -76,3 +76,49 @@ peso_especialidad:
   penal: 15
   laboral: 12
   administrativo: 8
+
+# Encargos (contrato de datos, sección 4.3)
+desplazamiento_semilla_encargos: 2
+media_encargos_adicionales: 0.6
+
+# Aproximadamente 1,6 encargos por cliente
+peso_tipo_servicio:
+  litigio: 45
+  asesoria: 35
+  contrato: 20
+
+peso_materia:
+  civil: 30
+  familia: 20
+  mercantil: 15
+  penal: 15
+  laboral: 12
+  administrativo: 8
+
+# Cuantía aproximada de los litigios
+mediana_cuantia_eur:
+  civil: 12000
+  mercantil: 30000
+  laboral: 8000
+  administrativo: 15000
+
+sigma_log_cuantia: 0.9
+
+# Parte fija de los honorarios de cada litigio
+base_honorarios_litigio_eur:
+  civil: 1200
+  familia: 1000
+  mercantil: 1800
+  penal: 1500
+  laboral: 1100
+  administrativo: 1400
+
+# Estas probabilidades favorecen un abogado adecuado sin hacerlo obligatorio.
+# Así conservamos casos realistas sin coincidencia de especialidad o comunidad.
+prob_especialidad_encargo: 0.7
+prob_misma_ccaa_encargo: 0.8
+
+# Parámetros utilizados para generar el target
+intercepto_pago: 2.1  # Nivel base de la probabilidad de completar el pago
+ruido_pago: 0.5
+tasa_objetivo_pago: 0.75
