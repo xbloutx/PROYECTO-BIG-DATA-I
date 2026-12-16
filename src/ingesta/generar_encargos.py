@@ -156,16 +156,18 @@ def crear_encargo(
         params["fecha_referencia"]
     )
 
-#  la hora de la ejecución de docker compose --profile ingesta run --rm ingesta
-# dos errores con correcicon DeprecationWarning
+    # Reservamos 60 días antes de la fecha de referencia para los litigios.
+    # Así evitamos crear casos que todavía no tendrían tiempo de desarrollarse.
     limite_litigio = (
-        fecha_referencia - pd.Timedelta("60 days") 
+        fecha_referencia - pd.Timedelta("60 days")
     )
 
     fecha_alta_cliente = pd.Timestamp(
         cliente["fecha_alta"]
     )
 
+    # Trabajamos con una copia de los pesos del YAML para poder ajustarlos.
+    # De esta forma no modificamos la configuración general para otros clientes.
     pesos_servicio = dict(
         params["peso_tipo_servicio"]
     )
@@ -315,7 +317,8 @@ def generar_encargos(
 
     for _, cliente in clientes_ordenados.iterrows():
 
-        # Siempre hay un encargo y después se añaden los de Poisson.
+        # Garantizamos un encargo por cliente y añadimos una cantidad aleatoria.
+        # Poisson permite que la mayoría tenga pocos encargos y algunos tengan más.
         cantidad = (
             1
             + int(
@@ -352,7 +355,8 @@ def generar_encargos(
         ],
     )
 
-    # Los latentes solo se usan para generar el target.
+    # Unimos los encargos con los datos latentes únicamente para crear el target.
+    # Estas variables se eliminan después y no estarán disponibles para el modelo.
     datos_target = encargos.merge(
         latentes_clientes,
         on="id_cliente",
@@ -373,6 +377,8 @@ def generar_encargos(
             "Faltan datos latentes para algún cliente"
         )
 
+    # El margen real resta gastos y una parte de la deuda a los ingresos reales.
+    # Lo usamos solo en la simulación para que el pago dependa de la solvencia.
     margen_real = (
         datos_target["ingresos_reales_mensuales_eur"]
         - datos_target["gastos_reales_mensuales_eur"]
@@ -386,6 +392,8 @@ def generar_encargos(
         20,
     )
 
+    # Construimos una puntuación con solvencia, fiabilidad y capacidad de pago.
+    # El ruido evita que perfiles parecidos tengan siempre el mismo resultado.
     z = (
         params["intercepto_pago"]
         + datos_target["fiabilidad_pago"]
@@ -418,6 +426,7 @@ def generar_encargos(
         params["fecha_referencia"]
     )
 
+    # Si el pago aún no ha terminado, dejamos el target como desconocido.
     pagos_pendientes = (
         encargos["fecha_fin_pago"]
         > fecha_referencia

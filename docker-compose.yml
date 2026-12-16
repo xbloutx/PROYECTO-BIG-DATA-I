@@ -43,6 +43,8 @@ services:
       db:
         condition: service_healthy
 
+  # Este servicio solo se ejecuta cuando activamos el perfil "ingesta".
+  # Genera clientes, abogados y encargos en orden porque dependen entre sí.
   ingesta:
     build: ./docker/jupyter
     env_file: .env

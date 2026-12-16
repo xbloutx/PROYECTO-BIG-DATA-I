@@ -24,6 +24,8 @@ def datos_encargos(parametros_reales):
 
     params = parametros_reales
 
+    # Generamos una muestra menor que la real para que los tests sean rápidos.
+    # Sigue teniendo suficientes casos para comprobar el comportamiento general.
     clientes, latentes = generar_clientes(
         400,
         params,
@@ -182,6 +184,8 @@ def test_la_misma_semilla_da_el_mismo_resultado(
         datos_encargos
     )
 
+    # Ejecutamos el generador dos veces con los mismos datos y la misma semilla.
+    # Si ambos DataFrames coinciden, la generación es reproducible.
     primera = generar_encargos(
         clientes,
         latentes,

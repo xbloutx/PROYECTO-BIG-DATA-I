@@ -12,6 +12,8 @@ from src.calidad.validar_encargos import validar
 def contexto_encargos():
     """Crea un ejemplo pequeño que cumple el contrato."""
 
+    # Preparamos una tabla válida y pequeña que sirve de base para todos los tests.
+    # Incluye servicios distintos y un pago pendiente para cubrir casos principales.
     clientes = pd.DataFrame({
         "id_cliente": [
             "CLI-0000001",
@@ -128,6 +130,8 @@ def test_acepta_una_tabla_valida(
     ) is encargos
 
 
+# Cada caso parte de la tabla válida y modifica solo una regla del contrato.
+# Así sabemos qué comprobación concreta debe producir el ValueError.
 CASOS_INVALIDOS = [
     pytest.param(
         lambda df: df.drop(

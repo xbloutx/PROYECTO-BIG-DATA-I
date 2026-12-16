@@ -66,6 +66,8 @@ def validar(
 ) -> pd.DataFrame:
     """Comprueba que los encargos cumplen el contrato."""
 
+    # Primero comprobamos que la tabla tiene exactamente las columnas del contrato.
+    # Así detectamos campos que faltan o columnas extra antes de validar valores.
     if list(df.columns) != COLUMNAS:
         raise ValueError(
             f"Columnas distintas al contrato: "
@@ -139,6 +141,7 @@ def validar(
             "numero_cuotas contiene valores no válidos"
         )
 
+    # Solo algunos litigios deben tener una cuantía asociada.
     necesita_cuantia = (
         (df["tipo_servicio"] == "litigio")
         & ~df["materia"].isin(
@@ -238,6 +241,8 @@ def validar(
             "con honorarios / cuotas"
         )
 
+    # Añadimos las fechas de alta de clientes y abogados a cada encargo.
+    # Así comprobamos que nadie reciba un encargo antes de estar dado de alta.
     comprobacion = df.merge(
         clientes[
             [
@@ -351,6 +356,8 @@ def validar(
             "con fecha_encargo + cuotas"
         )
 
+    # Separamos pagos abiertos y cerrados usando la fecha de referencia.
+    # Los abiertos no tienen target y los cerrados sí deben tenerlo.
     pendientes = (
         comprobacion["fecha_fin_pago"]
         > fecha_referencia

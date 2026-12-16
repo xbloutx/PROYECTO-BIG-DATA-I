@@ -113,10 +113,12 @@ base_honorarios_litigio_eur:
   laboral: 1100
   administrativo: 1400
 
+# Estas probabilidades favorecen un abogado adecuado sin hacerlo obligatorio.
+# Así conservamos casos realistas sin coincidencia de especialidad o comunidad.
 prob_especialidad_encargo: 0.7
 prob_misma_ccaa_encargo: 0.8
 
 # Parámetros utilizados para generar el target
-intercepto_pago: 2.1 # Error a la hora de ejecución de test cambio recomendado por gpt5.6 sol
+intercepto_pago: 2.1  # Nivel base de la probabilidad de completar el pago
 ruido_pago: 0.5
 tasa_objetivo_pago: 0.75
