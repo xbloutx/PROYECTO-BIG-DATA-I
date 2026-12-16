@@ -66,3 +66,13 @@ factor_renta_laboral:
 sigma_log_renta: 0.55
 prob_tener_deuda: 0.5
 prob_patrimonio_nulo: 0.03
+
+# Abogados (contrato 4.2). Pesos de especialidad APROXIMADOS, sin fuente oficial
+desplazamiento_semilla_abogados: 1
+peso_especialidad:
+  civil: 30
+  familia: 20
+  mercantil: 15
+  penal: 15
+  laboral: 12
+  administrativo: 8
