@@ -18,6 +18,7 @@
         <dt>Situación laboral</dt><dd>{{ ficha.cliente.situacion_laboral | capitalize }}</dd>
         <dt>Ingresos mensuales del hogar</dt><dd>{{ '%.2f' | format(ficha.cliente.ingresos_mensuales_hogar_eur) | replace('.', ',') }} €</dd>
       </dl>
+      <p><a href="{{ url_for('solvencia') }}">Simular el pago de honorarios</a></p>
     </section>
     <section>
       <h2>Encargos</h2>
