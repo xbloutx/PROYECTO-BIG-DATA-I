@@ -1,0 +1,39 @@
+{% extends "consulta.html" %}
+{% block titulo %}Consulta de clientes{% endblock %}
+{% block contenido %}
+  <h1>Consulta de clientes</h1>
+  <p class="aviso">Datos de ejemplo. Prueba con {{ id_ejemplo }}.</p>
+  <form method="get" action="{{ url_for('clientes') }}">
+    <label for="id_cliente">Identificador del cliente</label>
+    <input id="id_cliente" name="id_cliente" value="{{ id_cliente }}" placeholder="{{ id_ejemplo }}" required>
+    <button type="submit">Buscar</button>
+  </form>
+
+  {% if ficha %}
+    <section>
+      <h2>{{ ficha.cliente.id_cliente }}</h2>
+      <dl>
+        <dt>Edad</dt><dd>{{ ficha.cliente.edad }} años</dd>
+        <dt>Comunidad autónoma</dt><dd>{{ ficha.cliente.ccaa | capitalize }}</dd>
+        <dt>Situación laboral</dt><dd>{{ ficha.cliente.situacion_laboral | capitalize }}</dd>
+        <dt>Ingresos mensuales del hogar</dt><dd>{{ '%.2f' | format(ficha.cliente.ingresos_mensuales_hogar_eur) | replace('.', ',') }} €</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Encargos</h2>
+      {% for encargo in ficha.encargos %}
+        <article>
+          <h3>{{ encargo.id_encargo }} · {{ encargo.materia | capitalize }}</h3>
+          <p>{{ encargo.fecha_encargo }} · {{ encargo.tipo_servicio | capitalize }} · {{ encargo.numero_cuotas }} cuotas</p>
+          {% if encargo.caso %}
+            <p>Caso {{ encargo.caso.id_caso }} · {{ encargo.caso.tipo_procedimiento | capitalize }}</p>
+          {% endif %}
+        </article>
+      {% else %}
+        <p>Este cliente no tiene encargos.</p>
+      {% endfor %}
+    </section>
+  {% elif id_cliente %}
+    <p role="status">No se ha encontrado el cliente {{ id_cliente }}.</p>
+  {% endif %}
+{% endblock %}

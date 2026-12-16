@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{% endblock %} · Proyecto Big Data I</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; color: #172b3a; margin: 0; }
+    main { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    a { color: #075585; }
+    input, select, button { font: inherit; padding: .35rem .5rem; }
+    label { display: block; font-weight: 600; }
+    dt { font-weight: 600; }
+    dd { margin: 0 0 .5rem; }
+    section { border-top: 1px solid #d5dfe5; margin-top: 1.25rem; }
+    .aviso { background: #eaf3f8; padding: .5rem .75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Navegación principal">
+      <a href="{{ url_for('index') }}">Inicio</a>
+      <a href="{{ url_for('clientes') }}">Clientes</a>
+      {% block navegacion %}{% endblock %}
+    </nav>
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

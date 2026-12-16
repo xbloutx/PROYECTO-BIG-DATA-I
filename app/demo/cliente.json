@@ -1,0 +1,36 @@
+{
+  "cliente": {
+    "id_cliente": "CLI-0000001",
+    "edad": 39,
+    "ccaa": "madrid",
+    "tamano_hogar": 2,
+    "situacion_laboral": "empleado",
+    "ingresos_mensuales_hogar_eur": 1850.00,
+    "fecha_alta": "2023-02-01"
+  },
+  "encargos": [
+    {
+      "id_encargo": "ENC-00000001",
+      "id_abogado": "ABG-00001",
+      "fecha_encargo": "2026-03-01",
+      "tipo_servicio": "litigio",
+      "materia": "laboral",
+      "cuantia_estimada_eur": 6000.00,
+      "honorarios_eur": 1200.00,
+      "numero_cuotas": 6,
+      "cuota_mensual_eur": 200.00,
+      "pago_completado": true,
+      "caso": {
+        "id_caso": "CAS-00000001",
+        "jurisdiccion": "social",
+        "tipo_procedimiento": "despidos",
+        "ccaa_juzgado": "madrid",
+        "rol_cliente": "demandante",
+        "instancia": "primera",
+        "fecha_inicio": "2026-03-15",
+        "estado": "en_curso",
+        "resultado": null
+      }
+    }
+  ]
+}
