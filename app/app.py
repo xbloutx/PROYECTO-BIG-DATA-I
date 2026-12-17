@@ -5,6 +5,7 @@ from pathlib import Path
 
 from flask import Flask, render_template, request
 from sqlalchemy import create_engine, text
+from sqlalchemy.exc import OperationalError
 
 app = Flask(__name__)
 
@@ -29,11 +30,15 @@ def ficha_ejemplo():
 
 @app.route("/")
 def index():
-    with engine.connect() as conn:
-        tablas = conn.execute(text(
-            "SELECT table_name FROM information_schema.tables "
-            "WHERE table_schema = 'public' ORDER BY table_name"
-        )).scalars().all()
+    try:
+        with engine.connect() as conn:
+            tablas = conn.execute(text(
+                "SELECT table_name FROM information_schema.tables "
+                "WHERE table_schema = 'public' ORDER BY table_name"
+            )).scalars().all()
+    except OperationalError:
+        app.logger.warning("PostgreSQL no está disponible para listar las tablas del inicio.")
+        tablas = None
     return render_template("index.html", tablas=tablas)
 
 
