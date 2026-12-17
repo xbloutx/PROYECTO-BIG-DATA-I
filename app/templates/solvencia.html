@@ -1,0 +1,30 @@
+{% extends "consulta.html" %}
+{% block titulo %}Solvencia{% endblock %}
+{% block contenido %}
+  <h1>Simular el pago de honorarios</h1>
+  <p class="aviso">Datos de ejemplo. Las probabilidades del formulario son ilustrativas.</p>
+  <dl>
+    <dt>Cliente</dt><dd>{{ id_cliente }}</dd>
+    <dt>Honorarios</dt><dd>{{ '%.2f' | format(honorarios) | replace('.', ',') }} €</dd>
+  </dl>
+  <form method="post" action="{{ url_for('solvencia') }}">
+    <label for="numero_cuotas">Número de cuotas</label>
+    <select id="numero_cuotas" name="numero_cuotas">
+      {% for opcion in opciones %}
+        <option value="{{ opcion }}"{% if opcion == numero_cuotas %} selected{% endif %}>{{ opcion }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Simular pago</button>
+  </form>
+  {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+  {% if resultado %}
+    <section>
+      <h2>Resultado simulado</h2>
+      <dl>
+        <dt>Cuota mensual</dt><dd>{{ '%.2f' | format(resultado.cuota_mensual_eur) | replace('.', ',') }} €</dd>
+        <dt>Probabilidad de completar el pago</dt><dd>{{ '%.0f' | format(resultado.probabilidad_pago_completo * 100) }} %</dd>
+        <dt>Categoría</dt><dd>{{ resultado.categoria | replace('_', ' ') | capitalize }}</dd>
+      </dl>
+    </section>
+  {% endif %}
+{% endblock %}
